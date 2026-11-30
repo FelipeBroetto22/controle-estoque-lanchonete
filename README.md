@@ -1,6 +1,6 @@
 ﻿# Controle de Estoque para Lanchonete
 
-Projeto da disciplina de Gestão de Projetos (Unicesumar, Prof. Me. Cassiano Borim).
+Projeto da disciplina de Gestão de Projetos (Unicesumar, Prof. Cassiano Ricardo Ferreira Borim Da Silva).
 Sistema web para controlar o estoque de uma lanchonete pequena: entradas, saídas, perdas, estoque mínimo e validade dos perecíveis.
 
 **Aluno:** Felipe Broetto Araujo — RA 23167564-2
