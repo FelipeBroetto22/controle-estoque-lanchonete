@@ -52,3 +52,11 @@ Todos os arquivos abaixo foram disponibilizados pelo Prof. Me. Cassiano Borim na
 - **Fontes do Google:**
   - ANVISA. *Cartilha sobre Boas Práticas para Serviços de Alimentação — Resolução RDC nº 216/2004*. Gov.br. Disponível em: https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf/@@display-file/file — usada para fundamentar as regras de negócio de controle de validade de perecíveis (RN04 e RN05) e descarte de itens vencidos (RN06).
   - ASANA. *O que é um gráfico RACI? Exemplo prático de gerenciamento de projetos*. Disponível em: https://asana.com/pt/resources/raci-chart — consultada para revisar a regra de manter apenas um Aprovador (`A`) por linha na matriz, evitando conflito de decisão.
+
+### Fase 3 — Escopo e Backlog
+- **Slides do professor:**
+  - *Atividade Prática — Da ideia ao projeto final* (slide 8): exigências da Etapa 3 (listar todos os requisitos e funcionalidades).
+  - *Aulas 7 e 8 — Gestão de Requisitos* (slides 8 a 12): backlog do produto como lista priorizada, derivada de RN, PI, requisitos, escopo e funcionalidades.
+  - *Técnica de Priorização — MoSCoW* (slides 1 a 8): categorias Must, Should, Could e Won't e uso para definir o MVP.
+- **Fonte do Google:**
+  - VALENTE, Marco Tulio. *Engenharia de Software Moderna*, cap. 3 — Requisitos. Disponível em: https://engsoftmoderna.info/cap3.html — consultada para separar requisitos funcionais (o que o sistema faz) de não funcionais (como ele se comporta).
