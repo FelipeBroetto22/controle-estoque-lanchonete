@@ -10,9 +10,20 @@ Este arquivo reúne os materiais que consultei em cada etapa do trabalho: os sli
 
 ## 1. Conversa com IA
 
-Utilizei conversa com IA como apoio de estudo, organização da documentação e revisão das regras de negócio e testes, sempre adaptado ao cenário da lanchonete pequena.
+Utilizei a IA como apoio para tirar dúvidas conceituais da matéria e validar se as minhas escolhas de regras de negócio, priorização e modelagem faziam sentido para o porte de uma lanchonete pequena, redigindo os artefatos com as minhas próprias palavras.
 
 - **Link da conversa:** `[inserir link compartilhado da conversa]`
+
+### Registro de dúvidas consultadas (com data e horário)
+
+| Data e Horário | Etapa | Dúvida consultada |
+|---|---|---|
+| 30/11/2026 — 11:25 | Fase 1 (Descoberta) | Como diferenciar motivação por *necessidade* de *desejo* ou *oportunidade* no caso de uma lanchonete que já perde insumos vencidos, e como encaixar isso no modelo de Visão do Produto da aula. |
+| 30/11/2026 — 11:50 | Fase 2 (RN, PI e RACI) | Validação das 6 regras de negócio que pensei para o estoque (como travar saldo negativo e validade de perecíveis) e dúvida sobre como preencher a Matriz RACI sem colocar dois aprovadores na mesma linha. |
+| 30/11/2026 — 12:50 | Fase 3 (Escopo e Backlog) | Dúvida sobre onde cortar o escopo para não misturar estoque com sistema de vendas (PDV) e como classificar os requisitos no MoSCoW sem inflar o *Must Have*. |
+| 30/11/2026 — 13:20 | Fase 4 (MVP e Sprints) | Como organizar 3 sprints curtas trabalhando sozinho (meta em 04/12 com margem até 05/12) e como escrever critérios de aceite testáveis em *Dado / Quando / Então* para as regras de estoque. |
+| 30/11/2026 — 15:25 | SDD e Diagramas | Dúvida sobre criar uma tabela separada de `lotes` no SQLite para atender a baixa pelo lote que vence primeiro (PVPS) e como separar rotas, serviços e banco no Flask para facilitar os testes com `pytest`. |
+| 02/12/2026 — 21:20 | Fase 5 (MVP, TDD e Logs) | Como isolar o banco SQLite temporário por teste com fixtures do `pytest`, o que registrar no `logging` quando uma regra de negócio bloqueia uma baixa e como subir o Flask com Gunicorn no Render. |
 
 ---
 
@@ -60,3 +71,26 @@ Todos os arquivos abaixo foram disponibilizados pelo Prof. Me. Cassiano Borim na
   - *Técnica de Priorização — MoSCoW* (slides 1 a 8): categorias Must, Should, Could e Won't e uso para definir o MVP.
 - **Fonte do Google:**
   - VALENTE, Marco Tulio. *Engenharia de Software Moderna*, cap. 3 — Requisitos. Disponível em: https://engsoftmoderna.info/cap3.html — consultada para separar requisitos funcionais (o que o sistema faz) de não funcionais (como ele se comporta).
+
+### Fase 4 — Backlog do MVP via SCRUM
+- **Slides do professor:**
+  - *Atividade Prática — Da ideia ao projeto final* (slide 9): exigências da Etapa 4 (backlog do MVP e organização das sprints).
+  - *Aulas 7 e 8 — Gestão de Requisitos* (slides 27 a 37 e 46 a 63): histórias de usuário, critérios de aceite, 3 W's, 3 C's, INVEST, tarefas, SCRUM, quadro To Do/In Progress/Done e cerimônias.
+  - *Aula 10 — Gerenciamento de Tempo por Cronograma* (slides 8 a 18): sequenciamento por dependências e controle de desvios/atrasos entre o planejado (04/12) e a margem até a entrega (05/12).
+- **Fonte do Google:**
+  - SCHWABER, Ken; SUTHERLAND, Jeff. *O Guia do Scrum*. Disponível em: https://scrumguides.org/scrum-guide.html — consultado para os papéis do Scrum, as cerimônias da sprint e o conceito de Definition of Done.
+
+### Parte 2 (Etapas 1 e 2) — SDD, Arquitetura e Diagramas Essenciais
+- **Slides do professor:**
+  - *Engenharia de Software — Orientação a Objetos e Diagrama de Classes* (slides 1 a 27): conceitos de classe, atributos, métodos, visibilidade (`+`, `-`, `#`), multiplicidade e relacionamentos de associação, agregação (diamante vazio) e composição (diamante preenchido), baseados em Guedes (2007).
+  - *Atividade Prática — Da ideia ao projeto final* (slide 3): indicação de ferramentas CASE (draw.io, Lucidchart ou Astah) para montagem dos diagramas.
+- **Fonte do Google:**
+  - PALLETS PROJECTS. *Using SQLite 3 with Flask — Flask Documentation*. Disponível em: https://flask.palletsprojects.com/en/stable/patterns/sqlite3/ — consultada para estruturar o acesso ao banco SQLite por requisição (`g` e `sqlite3.Row`) separado das rotas e da camada de serviço.
+
+### Fase 5 e Parte 2 (Etapas 3 a 6) — MVP Funcional, TDD, Debugging e Deploy
+- **Slides do professor:**
+  - *Atividade Prática — Da ideia ao projeto final* (slides 3 e 10): entrega do MVP funcional pronto para validação via link, respeitando contexto e regras de negócio.
+- **Fontes do Google:**
+  - PYTEST. *About fixtures — pytest documentation*. Disponível em: https://docs.pytest.org/en/stable/explanation/fixtures.html — consultada para criar bancos SQLite temporários limpos a cada teste (`tmp_path`) no `tests/conftest.py`.
+  - PYTHON SOFTWARE FOUNDATION. *Tutorial Básico de Logging — Documentação Python 3*. Disponível em: https://docs.python.org/pt-br/3/howto/logging.html — consultada para configurar o registro de entradas, saídas, perdas e bloqueios de regras de negócio no terminal/servidor.
+  - RENDER. *Deploy a Flask App on Render*. Disponível em: https://render.com/docs/deploy-flask — consultada para configurar o `requirements.txt` com `gunicorn` e o comando de inicialização `gunicorn run:app`.
