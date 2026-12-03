@@ -24,7 +24,7 @@ Todos os entregáveis acadêmicos e técnicos estão na pasta `docs/`:
 4. [Fase 4 — Backlog do MVP via SCRUM](docs/fase-4-backlog-mvp-sprints.md) (recorte do MVP, 3 Sprints com margem de cronograma, Histórias de Usuário, INVEST e DoD)
 5. [SDD — Arquitetura e Diagramas](docs/sdd-arquitetura-diagramas.md) (arquitetura em camadas, DER, Casos de Uso, Classes e Sequência)
 6. [Fase 5 — MVP Finalizado, TDD e Guia de Debugging](docs/fase-5-mvp-tdd-debugging.md) (roteiro de validação, testes, logs e deploy no Render)
-7. [Fontes e Referências](docs/fontes.md) (slides da disciplina, fontes externas e registro de dúvidas com IA)
+7. [Fontes e Referências](docs/fontes.md) (slides da disciplina e referências técnicas consultadas)
 
 ## Como rodar localmente
 

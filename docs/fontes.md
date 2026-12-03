@@ -4,30 +4,11 @@
 **Aluno:** Felipe Broetto Araujo — RA 23167564-2
 **Disciplina:** Gestão de Projetos — Prof. Me. Cassiano Borim (Unicesumar)
 
-Este arquivo reúne os materiais que consultei em cada etapa do trabalho: os slides da disciplina, pesquisas no Google (órgãos oficiais e guias técnicos) e o link da conversa com IA, seguindo a orientação da Atividade Prática.
+Este arquivo reúne os materiais que consultei em cada etapa do trabalho: os slides da disciplina e pesquisas no Google (órgãos oficiais, livros e documentações técnicas).
 
 ---
 
-## 1. Conversa com IA
-
-Utilizei a IA como apoio para tirar dúvidas conceituais da matéria e validar se as minhas escolhas de regras de negócio, priorização e modelagem faziam sentido para o porte de uma lanchonete pequena, redigindo os artefatos com as minhas próprias palavras.
-
-- **Link da conversa:** `[inserir link compartilhado da conversa]`
-
-### Registro de dúvidas consultadas (com data e horário)
-
-| Data e Horário | Etapa | Dúvida consultada |
-|---|---|---|
-| 30/11/2026 — 11:25 | Fase 1 (Descoberta) | Como diferenciar motivação por *necessidade* de *desejo* ou *oportunidade* no caso de uma lanchonete que já perde insumos vencidos, e como encaixar isso no modelo de Visão do Produto da aula. |
-| 30/11/2026 — 11:50 | Fase 2 (RN, PI e RACI) | Validação das 6 regras de negócio que pensei para o estoque (como travar saldo negativo e validade de perecíveis) e dúvida sobre como preencher a Matriz RACI sem colocar dois aprovadores na mesma linha. |
-| 30/11/2026 — 12:50 | Fase 3 (Escopo e Backlog) | Dúvida sobre onde cortar o escopo para não misturar estoque com sistema de vendas (PDV) e como classificar os requisitos no MoSCoW sem inflar o *Must Have*. |
-| 30/11/2026 — 13:20 | Fase 4 (MVP e Sprints) | Como organizar 3 sprints curtas trabalhando sozinho (meta em 04/12 com margem até 05/12) e como escrever critérios de aceite testáveis em *Dado / Quando / Então* para as regras de estoque. |
-| 30/11/2026 — 15:25 | SDD e Diagramas | Dúvida sobre criar uma tabela separada de `lotes` no SQLite para atender a baixa pelo lote que vence primeiro (PVPS) e como separar rotas, serviços e banco no Flask para facilitar os testes com `pytest`. |
-| 02/12/2026 — 21:20 | Fase 5 (MVP, TDD e Logs) | Como isolar o banco SQLite temporário por teste com fixtures do `pytest`, o que registrar no `logging` quando uma regra de negócio bloqueia uma baixa e como subir o Flask com Gunicorn no Render. |
-
----
-
-## 2. Materiais da Disciplina (Slides do Professor)
+## 1. Materiais da Disciplina (Slides do Professor)
 
 Todos os arquivos abaixo foram disponibilizados pelo Prof. Me. Cassiano Borim na disciplina:
 
@@ -45,7 +26,7 @@ Todos os arquivos abaixo foram disponibilizados pelo Prof. Me. Cassiano Borim na
 
 ---
 
-## 3. Fontes por Etapa
+## 2. Fontes por Etapa
 
 ### Fase 1 — Descoberta
 - **Slides do professor:**
