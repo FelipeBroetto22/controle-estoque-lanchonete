@@ -1,0 +1,43 @@
+@startuml casos-de-uso
+title Diagrama de Casos de Uso - Controle de Estoque da Lanchonete
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Dono da Lanchonete" as Dono
+actor "Atendente de Balcão" as Atendente
+actor "Chapeiro / Cozinha" as Chapeiro
+
+rectangle "Sistema de Controle de Estoque" {
+  usecase "Gerenciar Categorias" as UC01
+  usecase "Gerenciar Fornecedores" as UC02
+  usecase "Cadastrar Insumo e\nEstoque Mínimo" as UC03
+  usecase "Registrar Entrada\n(com validade)" as UC04
+  usecase "Registrar Saída\npara a Cozinha" as UC05
+  usecase "Registrar Perda\n(com motivo)" as UC06
+  usecase "Consultar Painel\nde Alertas" as UC07
+  usecase "Consultar Saldo\ne Histórico" as UC08
+  usecase "Validar Saldo\nSuficiente (RN01)" as UC09
+  usecase "Exigir Validade em\nPerecível (RN04)" as UC10
+  usecase "Baixar Lote que\nVence Primeiro (RN05)" as UC11
+}
+
+Dono --> UC01
+Dono --> UC02
+Dono --> UC03
+Dono --> UC07
+Dono --> UC08
+
+Atendente --> UC04
+Atendente --> UC07
+Atendente --> UC08
+
+Chapeiro --> UC05
+Chapeiro --> UC06
+Chapeiro --> UC07
+
+UC04 ..> UC10 : <<include>>
+UC05 ..> UC09 : <<include>>
+UC06 ..> UC09 : <<include>>
+UC05 ..> UC11 : <<include>>
+@enduml

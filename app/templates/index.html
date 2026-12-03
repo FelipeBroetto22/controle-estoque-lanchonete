@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block titulo %}Painel Inicial — Estoque da Lanchonete{% endblock %}
+
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Painel de Controle da Lanchonete</h1>
+    <p class="text-muted mb-0">Resumo do dia: o que está acabando e o que precisa ser usado primeiro.</p>
+  </div>
+  {% if total_insumos == 0 %}
+    <form method="post" action="{{ url_for('estoque.popular_exemplo') }}">
+      <button type="submit" class="btn btn-outline-secondary btn-sm">
+        Carregar dados de exemplo da lanchonete
+      </button>
+    </form>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card shadow-sm card-resumo h-100">
+      <div class="card-body">
+        <div class="text-muted small">Insumos cadastrados</div>
+        <div class="fs-3 fw-bold">{{ total_insumos }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card shadow-sm card-alerta-minimo h-100">
+      <div class="card-body">
+        <div class="text-muted small">Abaixo do mínimo</div>
+        <div class="fs-3 fw-bold text-warning-emphasis">{{ alertas_minimo | length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card shadow-sm card-alerta-breve h-100">
+      <div class="card-body">
+        <div class="text-muted small">Vencem em até 3 dias</div>
+        <div class="fs-3 fw-bold text-warning-emphasis">{{ vence_em_breve | length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card shadow-sm card-alerta-vencido h-100">
+      <div class="card-body">
+        <div class="text-muted small">Lotes vencidos</div>
+        <div class="fs-3 fw-bold text-danger">{{ vencidos | length }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if not alertas_minimo and not vence_em_breve and not vencidos %}
+  <div class="alert alert-success">
+    Tudo em ordem hoje: nenhum insumo abaixo do mínimo e nenhum lote perto do vencimento.
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span>Alerta de Estoque Mínimo (Reposição)</span>
+        <span class="badge bg-warning text-dark">{{ alertas_minimo | length }}</span>
+      </div>
+      <div class="card-body p-0">
+        {% if alertas_minimo %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Insumo</th>
+                  <th>Saldo</th>
+                  <th>Mínimo</th>
+                  <th class="text-end">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in alertas_minimo %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ item.nome }}</div>
+                      <small class="text-muted">{{ item.fornecedor_nome or 'Sem fornecedor' }}</small>
+                    </td>
+                    <td class="text-danger fw-bold">{{ item.saldo_atual | qtd }} {{ item.unidade }}</td>
+                    <td>{{ item.estoque_minimo | qtd }} {{ item.unidade }}</td>
+                    <td class="text-end">
+                      <a class="btn btn-sm btn-outline-success"
+                         href="{{ url_for('estoque.movimentacao', tipo='entrada', insumo_id=item.id) }}">
+                        Repor
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted p-3 mb-0">Nenhum insumo atingiu o estoque mínimo.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span>Controle de Validade (Regra PVPS)</span>
+        <span class="badge bg-danger">{{ (vencidos | length) + (vence_em_breve | length) }}</span>
+      </div>
+      <div class="card-body p-0">
+        {% if vencidos or vence_em_breve %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Lote / Insumo</th>
+                  <th>Saldo Lote</th>
+                  <th>Validade</th>
+                  <th class="text-end">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for lote in vencidos %}
+                  <tr class="table-danger">
+                    <td>
+                      <div class="fw-semibold">{{ lote.insumo_nome }}</div>
+                      <span class="badge bg-danger">Vencido</span>
+                    </td>
+                    <td>{{ lote.quantidade_atual | qtd }} {{ lote.unidade }}</td>
+                    <td>{{ lote.data_validade | data_br }}</td>
+                    <td class="text-end">
+                      <a class="btn btn-sm btn-danger"
+                         href="{{ url_for('estoque.movimentacao', tipo='perda', insumo_id=lote.insumo_id, qtd=lote.quantidade_atual, motivo='Vencimento de lote') }}">
+                        Dar baixa perda
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+                {% for lote in vence_em_breve %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ lote.insumo_nome }}</div>
+                      <span class="badge bg-warning text-dark">
+                        {% if lote.dias_restantes == 0 %}Vence hoje{% else %}Vence em {{ lote.dias_restantes }} dia(s){% endif %}
+                      </span>
+                    </td>
+                    <td>{{ lote.quantidade_atual | qtd }} {{ lote.unidade }}</td>
+                    <td>{{ lote.data_validade | data_br }}</td>
+                    <td class="text-end">
+                      <a class="btn btn-sm btn-outline-primary"
+                         href="{{ url_for('estoque.movimentacao', tipo='saida', insumo_id=lote.insumo_id) }}">
+                        Usar primeiro
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted p-3 mb-0">Nenhum lote vencido ou vencendo nos próximos 3 dias.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+    <span>Últimas Movimentações</span>
+    <a href="{{ url_for('estoque.historico') }}" class="btn btn-sm btn-link">Ver todo o histórico</a>
+  </div>
+  <div class="card-body p-0">
+    {% if ultimas_movs %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Data/Hora</th>
+              <th>Tipo</th>
+              <th>Insumo</th>
+              <th>Quantidade</th>
+              <th>Observação / Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in ultimas_movs %}
+              <tr>
+                <td class="text-muted small">{{ m.criado_em }}</td>
+                <td>
+                  {% if m.tipo == 'ENTRADA' %}<span class="badge bg-success">Entrada</span>
+                  {% elif m.tipo == 'SAIDA' %}<span class="badge bg-primary">Saída</span>
+                  {% else %}<span class="badge bg-danger">Perda</span>{% endif %}
+                </td>
+                <td>{{ m.insumo_nome }}</td>
+                <td>{{ m.quantidade | qtd }} {{ m.unidade }}</td>
+                <td class="text-muted small">{{ m.motivo or '—' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted p-3 mb-0">Nenhuma movimentação registrada ainda.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
