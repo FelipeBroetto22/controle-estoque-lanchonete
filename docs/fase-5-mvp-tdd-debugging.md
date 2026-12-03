@@ -9,7 +9,11 @@
 
 ## 1. Entrega do MVP e Roteiro de Validação
 
+- **Link do MVP online (Render):** https://controle-estoque-lanchonete.onrender.com
+
 O MVP foi implementado em Python com Flask, SQLite e Bootstrap, respeitando todas as 6 Regras de Negócio (RN01 a RN06) levantadas na Fase 2 e as histórias das 3 Sprints planejadas na Fase 4.
+
+> **Nota sobre o plano gratuito do Render:** após 15 minutos sem uso, o servidor gratuito do Render entra em repouso e o disco temporário é reiniciado junto com o arquivo SQLite. Na próxima visita a página inicial pode levar de 30 a 50 segundos para acordar, e basta clicar no botão **"Carregar dados de exemplo da lanchonete"** para preencher o estoque de demonstração novamente.
 
 ### Como testar o MVP pelo navegador (local ou pelo link do Render)
 1. **Carregar cenário rápido:** na tela inicial (`/`), se o banco estiver vazio, há o botão **"Carregar dados de exemplo da lanchonete"**. Com um clique ele cria categorias, fornecedores, insumos (pão, hambúrguer, queijo, tomate e embalagem) e movimentações reais para visualizar os alertas funcionando na hora.
@@ -76,7 +80,7 @@ O repositório já possui o `requirements.txt` (com `gunicorn`), o `run.py` e o 
    - **Build Command:** `pip install -r requirements.txt`
    - **Start Command:** `gunicorn run:app`
    - **Instance Type:** `Free`
-4. Clique em **Create Web Service**. Assim que o deploy terminar, copie a URL gerada (`https://controle-estoque-lanchonete.onrender.com` ou similar), teste clicando em *"Carregar dados de exemplo da lanchonete"* e cole o link no `README.md` e no e-mail de entrega.
+4. O serviço já foi publicado e validado no endereço oficial: https://controle-estoque-lanchonete.onrender.com (incluído no `README.md` para acesso direto).
 
 ---
 

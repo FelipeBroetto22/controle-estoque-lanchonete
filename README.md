@@ -5,7 +5,9 @@ Sistema web para controlar o estoque de uma lanchonete pequena: cadastro de insu
 
 **Aluno:** Felipe Broetto Araujo — RA 23167564-2
 
-- **Link do MVP online (Render):** `[colar link após publicar no Render]`
+- **Link do MVP online (Render):** https://controle-estoque-lanchonete.onrender.com
+
+*(Observação: no plano gratuito do Render o servidor entra em repouso após 15 minutos sem acesso; ao abrir depois de um tempo, a primeira tela pode levar cerca de 30 a 50 segundos para carregar e o SQLite volta zerado — basta clicar em **"Carregar dados de exemplo da lanchonete"** na tela inicial para validar na hora.)*
 
 ## Tecnologias
 
