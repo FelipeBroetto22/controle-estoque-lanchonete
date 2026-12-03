@@ -1,0 +1,70 @@
+@startuml classes
+title Diagrama de Classes - Domínio de Estoque
+skinparam classAttributeIconSize 0
+
+class Categoria {
+  - id : int
+  - nome : String
+  + cadastrar() : void
+  + listar() : List<Categoria>
+}
+
+class Fornecedor {
+  - id : int
+  - nome : String
+  - telefone : String
+  + cadastrar() : void
+  + listar() : List<Fornecedor>
+}
+
+class Insumo {
+  - id : int
+  - nome : String
+  - unidade : String
+  - estoqueMinimo : float
+  - perecivel : boolean
+  + calcularSaldoAtual() : float
+  + estaAbaixoDoMinimo() : boolean
+}
+
+class Lote {
+  - id : int
+  - quantidadeInicial : float
+  - quantidadeAtual : float
+  - dataValidade : Date
+  + estaVencido(dataRef : Date) : boolean
+  + venceEmBreve(dataRef : Date, dias : int) : boolean
+  + descontarQuantidade(qtd : float) : float
+}
+
+class Movimentacao {
+  - id : int
+  - tipo : String
+  - quantidade : float
+  - dataValidade : Date
+  - motivo : String
+  - criadoEm : DateTime
+  + validar() : void
+}
+
+class EstoqueService {
+  + registrarEntrada(insumoId : int, qtd : float, validade : Date) : void
+  + registrarSaida(insumoId : int, qtd : float) : void
+  + registrarPerda(insumoId : int, qtd : float, motivo : String) : void
+  + listarAlertasEstoqueMinimo() : List<Insumo>
+  + listarAlertasValidade(dataRef : Date) : Map
+}
+
+class ErroRegraNegocio {
+  - mensagem : String
+}
+
+Categoria "1" o-- "0..*" Insumo : classifica
+Fornecedor "0..1" o-- "0..*" Insumo : fornece
+Insumo "1" *-- "0..*" Lote : controla validade
+Insumo "1" *-- "0..*" Movimentacao : histórico
+EstoqueService ..> Insumo : aplica RN01-RN06
+EstoqueService ..> Lote : baixa PVPS
+EstoqueService ..> Movimentacao : grava
+EstoqueService ..> ErroRegraNegocio : lança
+@enduml
