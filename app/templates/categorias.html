@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Categorias — Estoque da Lanchonete{% endblock %}
+
+{% block conteudo %}
+<div class="row g-4">
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Nova Categoria</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('estoque.categorias') }}">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome da categoria</label>
+            <input type="text" class="form-control" id="nome" name="nome" placeholder="Ex.: Carnes, Frios, Bebidas" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Salvar Categoria</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Categorias Cadastradas</div>
+      <div class="card-body p-0">
+        {% if categorias %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Nome</th>
+                  <th class="text-end">Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for cat in categorias %}
+                  <tr>
+                    <td>
+                      <form method="post" action="{{ url_for('estoque.editar_categoria', categoria_id=cat.id) }}" class="d-flex gap-2">
+                        <input type="text" name="nome" value="{{ cat.nome }}" class="form-control form-control-sm" required>
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Salvar</button>
+                      </form>
+                    </td>
+                    <td class="text-end">
+                      <form method="post" action="{{ url_for('estoque.excluir_categoria', categoria_id=cat.id) }}" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted p-3 mb-0">Nenhuma categoria cadastrada.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
