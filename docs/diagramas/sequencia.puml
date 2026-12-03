@@ -1,0 +1,44 @@
+@startuml sequencia
+title Diagrama de Sequência - Entrada e Saída de Estoque
+autonumber
+
+actor "Atendente / Chapeiro" as Usuario
+participant "Rotas Flask\n(rotas.py)" as Rota
+participant "Serviço de Estoque\n(servicos.py)" as Servico
+database "SQLite\n(banco.py)" as Banco
+
+== Fluxo 1: Entrada de insumo perecível (RN02 e RN04) ==
+Usuario -> Rota : POST /movimentacoes/entrada\n(insumo, qtd, validade)
+Rota -> Servico : registrar_entrada(insumo, qtd, validade)
+Servico -> Banco : busca insumo (é perecível?)
+Banco --> Servico : dados do insumo
+alt qtd <= 0 ou perecível sem validade / validade vencida
+  Servico -> Servico : log WARNING (RN02/RN04)
+  Servico --> Rota : ErroRegraNegocio
+  Rota --> Usuario : mensagem de erro na tela
+else dados válidos
+  Servico -> Banco : INSERT movimentacoes (ENTRADA)
+  Servico -> Banco : INSERT lotes (quantidade, validade)
+  Banco --> Servico : commit
+  Servico --> Rota : sucesso (log INFO)
+  Rota --> Usuario : "Entrada registrada"
+end
+
+== Fluxo 2: Saída para a cozinha (RN01, RN02 e RN05) ==
+Usuario -> Rota : POST /movimentacoes/saida\n(insumo, qtd)
+Rota -> Servico : registrar_saida(insumo, qtd)
+Servico -> Banco : calcula saldo atual
+Banco --> Servico : saldo
+alt qtd > saldo (RN01)
+  Servico -> Servico : log WARNING (RN01)
+  Servico --> Rota : ErroRegraNegocio("Saldo insuficiente")
+  Rota --> Usuario : bloqueio sem alterar o banco
+else saldo suficiente
+  Servico -> Banco : busca lotes ativos ORDER BY validade
+  Servico -> Banco : desconta do lote que vence primeiro (RN05)
+  Servico -> Banco : INSERT movimentacoes (SAIDA)
+  Banco --> Servico : commit
+  Servico --> Rota : sucesso (log INFO)
+  Rota --> Usuario : saldo atualizado no painel
+end
+@enduml

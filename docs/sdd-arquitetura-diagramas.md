@@ -95,248 +95,39 @@ Para atender todas as regras da Fase 2 sem complicar as consultas, criei 5 tabel
 
 ## 5. Diagramas Essenciais
 
-Os diagramas abaixo estão em **Mermaid** (que já renderiza direto no GitHub e na pré-visualização da IDE) e também podem ser importados no **draw.io** (*Arrange → Insert → Advanced → Mermaid*). No Diagrama de Casos de Uso deixei também a versão em **PlantUML**, caso prefira colar em ferramentas compatíveis com UML tradicional.
+Fiz os quatro diagramas em **PlantUML**. As imagens ficam na pasta `docs/diagramas/` em PNG (para colar no documento ou nos slides) e em SVG (não perde qualidade com zoom). O código-fonte de cada um está no arquivo `.puml` com o mesmo nome, e dá para abrir no Astah, no draw.io (*Arrange → Insert → Advanced → PlantUML*) ou no site plantuml.com.
 
 ### 5.1. Diagrama de Casos de Uso
 
-Mostra o que cada ator principal da lanchonete (Dono, Atendente e Chapeiro) faz no sistema.
+Mostra o que cada ator da lanchonete faz no sistema. As validações das regras de negócio aparecem como `<<include>>`, porque elas sempre rodam junto com a entrada, a saída ou a perda.
 
-```mermaid
-flowchart LR
-    Dono(["Dono da Lanchonete"])
-    Atendente(["Atendente de Balcão"])
-    Chapeiro(["Chapeiro / Cozinha"])
+![Diagrama de Casos de Uso](diagramas/casos-de-uso.png)
 
-    subgraph Sistema["Sistema de Controle de Estoque da Lanchonete"]
-        UC01(["Gerenciar Categorias e Fornecedores"])
-        UC02(["Cadastrar Insumos e Estoque Mínimo"])
-        UC03(["Registrar Entrada de Insumo e Validade"])
-        UC04(["Registrar Saída para Uso na Cozinha"])
-        UC05(["Registrar Perda / Descarte com Motivo"])
-        UC06(["Consultar Painel de Alertas (Mínimo e Validade)"])
-        UC07(["Consultar Saldo Atual e Histórico"])
-    end
+Código: [casos-de-uso.puml](diagramas/casos-de-uso.puml)
 
-    Dono --> UC01
-    Dono --> UC02
-    Dono --> UC06
-    Dono --> UC07
+### 5.2. Diagrama Entidade-Relacionamento (DER)
 
-    Atendente --> UC03
-    Atendente --> UC06
-    Atendente --> UC07
+As 5 tabelas do SQLite com chaves primárias (PK), estrangeiras (FK) e a cardinalidade de cada relacionamento. O fornecedor é opcional no insumo, por isso aparece com `|o`.
 
-    Chapeiro --> UC04
-    Chapeiro --> UC05
-    Chapeiro --> UC06
-```
+![Diagrama Entidade-Relacionamento](diagramas/der.png)
 
-<details>
-<summary>Código equivalente em PlantUML (para Astah / PlantUML)</summary>
+Código: [der.puml](diagramas/der.puml)
 
-```plantuml
-@startuml
-left to right direction
-actor "Dono da Lanchonete" as Dono
-actor "Atendente de Balcão" as Atendente
-actor "Chapeiro / Cozinha" as Chapeiro
+### 5.3. Diagrama de Classes
 
-rectangle "Sistema de Controle de Estoque da Lanchonete" {
-  usecase "Gerenciar Categorias e Fornecedores" as UC01
-  usecase "Cadastrar Insumos e Estoque Mínimo" as UC02
-  usecase "Registrar Entrada de Insumo e Validade" as UC03
-  usecase "Registrar Saída para Uso na Cozinha" as UC04
-  usecase "Registrar Perda / Descarte com Motivo" as UC05
-  usecase "Consultar Painel de Alertas (Mínimo e Validade)" as UC06
-  usecase "Consultar Saldo Atual e Histórico" as UC07
-}
+Segue a notação da aula de Diagrama de Classes (Guedes, 2007): atributos privados (`-`), métodos públicos (`+`), multiplicidade, **agregação** (losango vazio) entre Categoria/Fornecedor e Insumo, porque eles existem sozinhos, e **composição** (losango cheio) entre Insumo e Lote/Movimentação, porque esses não existem sem o insumo.
 
-Dono --> UC01
-Dono --> UC02
-Dono --> UC06
-Dono --> UC07
+![Diagrama de Classes](diagramas/classes.png)
 
-Atendente --> UC03
-Atendente --> UC06
-Atendente --> UC07
+Código: [classes.puml](diagramas/classes.puml)
 
-Chapeiro --> UC04
-Chapeiro --> UC05
-Chapeiro --> UC06
-@enduml
-```
-</details>
+### 5.4. Diagrama de Sequência
 
----
+Os dois fluxos principais: a **entrada** de um perecível (RN02 e RN04) e a **saída** para a cozinha (RN01, RN02 e RN05), incluindo o caminho de erro quando uma regra bloqueia a operação.
 
-### 5.2. Diagrama de Entidade-Relacionamento (DER)
+![Diagrama de Sequência](diagramas/sequencia.png)
 
-Representa as 5 tabelas do banco SQLite e suas chaves primárias (`PK`) e estrangeiras (`FK`).
-
-```mermaid
-erDiagram
-    CATEGORIAS ||--o{ INSUMOS : "classifica"
-    FORNECEDORES ||--o{ INSUMOS : "fornece"
-    INSUMOS ||--o{ LOTES : "possui"
-    INSUMOS ||--o{ MOVIMENTACOES : "registra"
-
-    CATEGORIAS {
-        int id PK
-        string nome UK
-    }
-
-    FORNECEDORES {
-        int id PK
-        string nome
-        string telefone
-    }
-
-    INSUMOS {
-        int id PK
-        string nome
-        string unidade
-        float estoque_minimo
-        int perecivel
-        int categoria_id FK
-        int fornecedor_id FK
-    }
-
-    LOTES {
-        int id PK
-        int insumo_id FK
-        float quantidade_inicial
-        float quantidade_atual
-        date data_validade
-        datetime criado_em
-    }
-
-    MOVIMENTACOES {
-        int id PK
-        int insumo_id FK
-        string tipo
-        float quantidade
-        date data_validade
-        string motivo
-        datetime criado_em
-    }
-```
-
----
-
-### 5.3. Diagrama de Classes (Domínio de Estoque)
-
-Segue a notação UML vista na aula de *Engenharia de Software — Diagrama de Classes* (Guedes, 2007): atributos privados (`-`), métodos públicos (`+`), multiplicidades (`1`, `0..*`), agregação (`o--`) entre `Categoria`/`Fornecedor` e `Insumo` (podem existir de forma independente) e composição (`*--`) entre `Insumo` e `Lote`/`Movimentacao` (não existem sem o insumo).
-
-```mermaid
-classDiagram
-    class Categoria {
-        -int id
-        -String nome
-        +cadastrar() void
-        +listar() List~Categoria~
-    }
-
-    class Fornecedor {
-        -int id
-        -String nome
-        -String telefone
-        +cadastrar() void
-        +listar() List~Fornecedor~
-    }
-
-    class Insumo {
-        -int id
-        -String nome
-        -String unidade
-        -float estoqueMinimo
-        -bool perecivel
-        +calcularSaldoAtual() float
-        +estaAbaixoDoMinimo() bool
-    }
-
-    class Lote {
-        -int id
-        -float quantidadeInicial
-        -float quantidadeAtual
-        -Date dataValidade
-        +estaVencido(Date dataRef) bool
-        +venceEmBreve(Date dataRef, int dias) bool
-        +descontarQuantidade(float qtd) float
-    }
-
-    class Movimentacao {
-        -int id
-        -String tipo
-        -float quantidade
-        -Date dataValidade
-        -String motivo
-        -DateTime criadoEm
-        +validar() void
-    }
-
-    class EstoqueService {
-        +registrarEntrada(int insumoId, float qtd, Date validade, String motivo) void
-        +registrarSaida(int insumoId, float qtd, String motivo) void
-        +registrarPerda(int insumoId, float qtd, String motivo) void
-        +listarAlertasEstoqueMinimo() List~Insumo~
-        +listarAlertasValidade(Date dataRef) Map
-    }
-
-    Categoria "1" o-- "0..*" Insumo : classifica
-    Fornecedor "0..1" o-- "0..*" Insumo : fornece
-    Insumo "1" *-- "0..*" Lote : controla validade
-    Insumo "1" *-- "0..*" Movimentacao : possui historico
-    EstoqueService ..> Insumo : aplica RN01 a RN06
-    EstoqueService ..> Lote : baixa PVPS
-    EstoqueService ..> Movimentacao : grava
-```
-
----
-
-### 5.4. Diagrama de Sequência (Entrada e Saída de Estoque)
-
-Mostra o passo a passo das duas operações mais importantes do sistema: uma **Entrada** de perecível (validando RN02 e RN04) e uma **Saída** na cozinha (validando RN01 e descontando do lote que vence primeiro pela RN05).
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Usuario as Atendente / Chapeiro
-    participant Rota as Rotas Flask (rotas.py)
-    participant Servico as Serviço de Estoque (servicos.py)
-    participant Banco as Banco SQLite (banco.py)
-
-    Note over Usuario,Banco: Fluxo 1 — Entrada de Insumo Perecível (RN02 e RN04)
-    Usuario->>Rota: POST /movimentacoes/entrada (insumo_id, qtd, data_validade)
-    Rota->>Servico: registrar_entrada(insumo_id, qtd, data_validade)
-    Servico->>Banco: Busca dados do insumo (perecivel?)
-    Banco-->>Servico: Retorna insumo
-    alt Quantidade <= 0 ou Perecível sem validade / validade vencida
-        Servico-->>Rota: Lança ErroRegraNegocio e grava warning no log
-        Rota-->>Usuario: Exibe mensagem de erro na tela
-    else Dados válidos
-        Servico->>Banco: INSERT em movimentacoes (tipo='ENTRADA')
-        Servico->>Banco: INSERT em lotes (quantidade_atual=qtd, data_validade)
-        Banco-->>Servico: Commit concluído
-        Servico-->>Rota: Sucesso (grava info no log)
-        Rota-->>Usuario: Redireciona com aviso de entrada registrada
-    end
-
-    Note over Usuario,Banco: Fluxo 2 — Saída para Uso na Cozinha (RN01, RN02 e RN05)
-    Usuario->>Rota: POST /movimentacoes/saida (insumo_id, qtd)
-    Rota->>Servico: registrar_saida(insumo_id, qtd)
-    Servico->>Banco: Calcula saldo atual e busca lotes ativos ordenados por data_validade ASC
-    Banco-->>Servico: Saldo disponível e lista de lotes
-    alt qtd > saldo_atual (RN01 — Proibição de saldo negativo)
-        Servico-->>Rota: Lança ErroRegraNegocio ("Saldo insuficiente") e grava log
-        Rota-->>Usuario: Exibe bloqueio na tela sem alterar o banco
-    else Saldo suficiente
-        Servico->>Banco: Desconta qtd dos lotes começando pelo que vence primeiro (PVPS - RN05)
-        Servico->>Banco: INSERT em movimentacoes (tipo='SAIDA')
-        Banco-->>Servico: Commit concluído
-        Servico-->>Rota: Sucesso (grava info no log)
-        Rota-->>Usuario: Redireciona com saldo atualizado
-    end
-```
+Código: [sequencia.puml](diagramas/sequencia.puml)
 
 ---
 
