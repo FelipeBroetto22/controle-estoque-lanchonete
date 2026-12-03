@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Fornecedores — Estoque da Lanchonete{% endblock %}
+
+{% block conteudo %}
+<div class="row g-4">
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Novo Fornecedor</div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('estoque.fornecedores') }}">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome / Empresa</label>
+            <input type="text" class="form-control" id="nome" name="nome" placeholder="Ex.: Padaria Pão Quente" required>
+          </div>
+          <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone / WhatsApp</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" placeholder="Ex.: (44) 99999-0000">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Salvar Fornecedor</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">Fornecedores Cadastrados</div>
+      <div class="card-body p-0">
+        {% if fornecedores %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Fornecedor e Contato</th>
+                  <th class="text-end">Excluir</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for f in fornecedores %}
+                  <tr>
+                    <td>
+                      <form method="post" action="{{ url_for('estoque.editar_fornecedor', fornecedor_id=f.id) }}" class="row g-2 align-items-center">
+                        <div class="col-12 col-sm-5">
+                          <input type="text" name="nome" value="{{ f.nome }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-8 col-sm-5">
+                          <input type="text" name="telefone" value="{{ f.telefone }}" class="form-control form-control-sm" placeholder="Telefone">
+                        </div>
+                        <div class="col-4 col-sm-2">
+                          <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Salvar</button>
+                        </div>
+                      </form>
+                    </td>
+                    <td class="text-end">
+                      <form method="post" action="{{ url_for('estoque.excluir_fornecedor', fornecedor_id=f.id) }}" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted p-3 mb-0">Nenhum fornecedor cadastrado.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
