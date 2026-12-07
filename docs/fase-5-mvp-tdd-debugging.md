@@ -73,7 +73,7 @@ Configurei o logger `"estoque"` com a biblioteca nativa `logging` do Python em `
 O repositório já possui o `requirements.txt` (com `gunicorn`), o `run.py` e o `render.yaml`:
 
 1. Suba o código atualizado para o GitHub.
-2. Acesse https://dashboard.render.com/, clique em **New +** → **Web Service** e conecte o repositório `FelipeBroetto22/controle-estoque-lanchonete`.
+2. Acesse https://dashboard.render.com/, clique em **New +** → **Web Service** e conecte o repositório.
 3. Configure os campos:
    - **Branch:** `main` (após o merge final da `develop` na `main`)
    - **Runtime:** `Python 3`
